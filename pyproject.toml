@@ -22,7 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11"
 ]
 dependencies = [
-    "ovos-plugin-manager>=2.1.0,<3.0.0",
+    "ovos-plugin-manager>=2.1.0,<4.0.0",
     "ovos-lingua-franca>=0.4.8a8",
     "ovos-i2c-detection>=0.0.5",
     # AbstractLed. ovos-plugin-manager's hardware module is a deprecated shim
