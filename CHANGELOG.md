@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.6a1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-dotstar/tree/0.0.6a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-dotstar/compare/0.0.5a3...0.0.6a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#31](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-dotstar/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a3](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-dotstar/tree/0.0.5a3) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-dotstar/compare/0.0.5a2...0.0.5a3)
