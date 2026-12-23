@@ -267,5 +267,5 @@ class DotStarLedControlPlugin(PHALPlugin):
         self.on_reset()
 
     def shutdown(self):
-        self.reset()
+        self.on_reset()
         super().shutdown()
