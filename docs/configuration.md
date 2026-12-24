@@ -21,11 +21,13 @@ This page lists the values that `main_color`, `listen_animation` and `talking_an
 
 The value must be a string. A JSON array stops the plugin from loading.
 
-The plugin loads the language of the `lang` setting into [lingua-franca](https://github.com/OpenVoiceOS/ovos-lingua-franca), which reads color descriptions in that language. See the [languages that lingua-franca supports](https://github.com/OpenVoiceOS/ovos-lingua-franca/blob/dev/lingua_franca/internal.py).
+The plugin loads the language of the `lang` setting into [lingua-franca](https://github.com/OpenVoiceOS/ovos-lingua-franca). The library reads a color name in that language only when the folder of the language in [`res/text`](https://github.com/OpenVoiceOS/ovos-lingua-franca/tree/dev/lingua_franca/res/text) holds a `colors.json` file. For each other language in its [list of languages](https://github.com/OpenVoiceOS/ovos-lingua-franca/blob/dev/lingua_franca/internal.py), it reads the English names in `webcolors.json`.
 
 A name that lingua-franca does not know gives no error. The result can be black, and then the LEDs stay dark.
 
 The default name `Mycroft blue` is in the English color list only. If `lang` is not English, use a hex value or an RGB triple.
+
+When lingua-franca does not support the language of `lang`, the plugin can fail to load. No value of `main_color` prevents this.
 
 ## Animations
 
@@ -44,6 +46,7 @@ The plugin stops the animation and turns the LEDs off when the recording or the 
 ## Known limits
 
 - `background_color` has no effect. No animation receives it.
+- When lingua-franca does not support the language of `lang`, the plugin can fail to load. No value of `main_color` prevents this.
 - The last step of the `breathe` animation raises `AttributeError`. `breathe` is the default `listen_animation`.
 
 - `dotstar_hat` takes a HAT name only. A JSON object stops the plugin from loading.

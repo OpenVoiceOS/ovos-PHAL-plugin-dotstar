@@ -19,7 +19,7 @@ This page lists the bus messages that change the LEDs. The plugin sends no bus m
 | `enclosure.reset` | `on_reset` | Stops the animation and turns the LEDs off. |
 | `enclosure.system.reset` | `on_system_reset` | Stops the animation and turns the LEDs off. |
 
-The base class `PHALPlugin` from [`ovos-plugin-manager`](https://github.com/OpenVoiceOS/ovos-plugin-manager) connects each message to its handler. After an `enclosure.mouth.events.deactivate` message, the base class ignores `enclosure.mouth.think`.
+The base class `PHALPlugin` in [`ovos_plugin_manager/templates/phal.py`](https://github.com/OpenVoiceOS/ovos-plugin-manager/blob/dev/ovos_plugin_manager/templates/phal.py) connects each message to its handler. After an `enclosure.mouth.events.deactivate` message, the base class ignores `enclosure.mouth.think`.
 
 When the plugin loads, it lights the LEDs in `main_color` for one second. Then it turns them off.
 

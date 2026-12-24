@@ -51,7 +51,7 @@ The plugin loads on its own when it detects a ReSpeaker 4-mic or 6-mic HAT or a 
 | `listen_animation` | `"breathe"` | [Animation](docs/configuration.md#animations) while the device records speech. |
 | `talking_animation` | `"blink"` | [Animation](docs/configuration.md#animations) while the device speaks. |
 
-If `lang` is not English, set `main_color` to a hex value or an RGB value.
+If `lang` is not English, set `main_color` to a hex value or an RGB value. The plugin can fail to load when lingua-franca does not support the language of `lang`: see [Colors](docs/configuration.md#colors).
 
 ## Example: Adafruit 2-mic Voice Bonnet
 

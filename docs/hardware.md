@@ -28,7 +28,7 @@ The pin names are the names in the Adafruit `board` module. The plugin sets the 
 | `true` | The plugin loads. The load decision uses no hardware detection. |
 | not set | The plugin loads when an I2C probe finds a supported chip and the device is not a Mycroft Mark 1. |
 
-The I2C probes look for a WM8960 chip (address `0x1a`), a ReSpeaker 4-mic (`0x3b`) or a ReSpeaker 6-mic (`0x35`). The probes use `i2cdetect` on bus 1. A device is a Mark 1 when it has the WM8960 chip and its serial port `/dev/ttyAMA0` answers as a Mark 1.
+The I2C probes look for a WM8960 chip (address `0x1a`), a ReSpeaker 4-mic (`0x3b`) or a ReSpeaker 6-mic (`0x35`). The probes are in [`ovos-i2c-detection`](https://github.com/OpenVoiceOS/ovos-i2c-detection/blob/dev/ovos_i2c_detection/__init__.py), and they use `i2cdetect` on bus 1. A device is a Mark 1 when it has the WM8960 chip and its serial port `/dev/ttyAMA0` answers as a Mark 1.
 
 ## How the plugin chooses a HAT
 

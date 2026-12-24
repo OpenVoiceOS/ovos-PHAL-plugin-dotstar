@@ -16,7 +16,7 @@ errors = []
 def check(name, documented, code):
     if documented != code:
         errors.append(f"{name}: docs {documented!r} != code {code!r}")
-    print(f"compared {name}: {len(code) if hasattr(code, '__len__') else 1} item(s)")
+    print(f"compared {name}: {len(code) if isinstance(code, (dict, list)) else 1} item(s)")
 
 
 def assigned(tree, name):

@@ -24,10 +24,11 @@ uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 .venv/bin/pytest test -v
 ```
 
-Lint, from `.github/workflows/lint.yml` (the shared workflow runs ruff):
+Lint, from `.github/workflows/lint.yml` (the shared workflow runs ruff and actionlint, and only an actionlint finding fails the job):
 
 ```bash
 ruff check . --exclude _gh_automations
+actionlint -no-color -shellcheck= -pyflakes=
 ```
 
 Documentation tables against the code:
