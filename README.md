@@ -1,125 +1,85 @@
 # ovos-PHAL-plugin-dotstar
+<!-- agent-hint
+covers: what the plugin does, how to install it and its mycroft.conf keys
+source: ovos_PHAL_plugin_dotstar/__init__.py, ovos_PHAL_plugin_dotstar/animations.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-**Compatible with**
-* Respeaker 2/4/6/8 i2c microphone HAT's
-* Adafruit 2 mic VoiceBonnet
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) PHAL plugin drives the DotStar LEDs on a ReSpeaker microphone HAT or an Adafruit 2-mic Voice Bonnet. The LEDs show when the device records speech and when it speaks.
 
-# Usage
+## Install
 
-There are a few ways for this plugin to get enabled.
+```bash
+uv pip install --prerelease=allow ovos-PHAL-plugin-dotstar
+```
 
-* Enable manually
+The flag is necessary because the plugin needs a pre-release of `ovos-lingua-franca`. The stable release of the plugin is also older than these pages.
 
-Add this to your `~/.config/mycroft/mycroft.conf`
+Install the package in the Python environment that runs [`ovos-PHAL`](https://github.com/OpenVoiceOS/ovos-PHAL). Then restart `ovos-PHAL`.
+
+The plugin needs:
+
+- An ARM Linux board. The LED and GPIO libraries install only on `aarch64`, `armv7l` and `armv6l`.
+- `i2cdetect` from `i2c-tools`, for hardware detection.
+- One of the [supported HATs](docs/hardware.md).
+
+## Configuration
+
+The plugin loads on its own when it detects a ReSpeaker 4-mic or 6-mic HAT or a WM8960 sound chip. It does not load on its own on a Mycroft Mark 1. To load it without that check, add this to `~/.config/mycroft/mycroft.conf`:
 
 ```json
 {
-    "PHAL": {
-        "ovos-PHAL-plugin-dotstar": {
-            "enabled": true
-        }
+  "PHAL": {
+    "ovos-PHAL-plugin-dotstar": {
+      "enabled": true,
+      "main_color": "#22A7F0",
+      "listen_animation": "breathe",
+      "talking_animation": "blink"
     }
+  }
 }
 ```
-With this configuration, no other validation checks are made.  It is assuming you have a compatible HAT installed.
 
-* Automatically with [ovos-i2csound](https://github.com/OpenVoiceOS/ovos-i2csound)
+| Key | Default | Effect |
+|---|---|---|
+| `enabled` | not set | `true` loads the plugin with no detection check. `false` keeps it off. |
+| `dotstar_hat` | not set | Names the HAT: `WM8960`, `RESPEAKER4`, `RESPEAKER6` or `ADAFRUIT2MIC`. |
+| `main_color` | `"Mycroft blue"` | [Color](docs/configuration.md#colors) of the animations. |
+| `background_color` | `"OVOS red"` | No effect. |
+| `listen_animation` | `"breathe"` | [Animation](docs/configuration.md#animations) while the device records speech. |
+| `talking_animation` | `"blink"` | [Animation](docs/configuration.md#animations) while the device speaks. |
 
-When `ovos-i2csound` is installed and running, it creates a file at `/etc/OpenVoiceOS/i2c_platform` with the HAT name it detected.  This plugin then checks that file and if a compatible HAT is detected, the plugin is activated.
+If `lang` is not English, set `main_color` to a hex value or an RGB value. The plugin can fail to load when lingua-franca does not support the language of `lang`: see [Colors](docs/configuration.md#colors).
 
-* Automatically with hardware detection
+## Example: Adafruit 2-mic Voice Bonnet
 
-If the above two options don't work, the plugin tries to detect a compatible HAT using `i2c-detect`.  If a compatible device address is found, the plugin will activate.
-
-From this point, if you are using a ReSpeaker i2c microphone, your LED's should give you prompts of what is going on with your OVOS assistant.
-
-### Adafruit 2mic voicebonnet
-
-The [Adafruit voicebonnet](https://learn.adafruit.com/adafruit-voice-bonnet/overview) can be used with this plugin, but it requires one more step of manual configuration.  While the above detection options will properly enable the plugin, this HAT uses different GPIO pins for it's LED's, therefore cannot be easily distinguished from a ReSpeaker 2mic HAT.
-
-Add the following to your `~/.config/mycroft/mycroft.conf` file
+The bonnet wires its LEDs to other pins than the ReSpeaker 2-mic HAT, and hardware detection does not select it. Set the HAT name:
 
 ```json
 {
-    "PHAL": {
-        "ovos-PHAL-plugin-dotstar": {
-            "dotstar_hat": "ADAFRUIT2MIC"
-        }
+  "PHAL": {
+    "ovos-PHAL-plugin-dotstar": {
+      "dotstar_hat": "ADAFRUIT2MIC"
     }
+  }
 }
 ```
 
-And restart OVOS
+## Documentation
 
-Your LED's on your Adafruit voicebonnet will now show the same prompts as the ReSpeaker devices.
+| Page | What you get there |
+|---|---|
+| [Hardware](docs/hardware.md) | Supported HATs, how the plugin chooses one, other LED plugins |
+| [Colors and animations](docs/configuration.md) | Color forms, animation names and known limits |
+| [Bus messages](docs/bus-messages.md) | What each message does to the LEDs |
+| [PHAL in the OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/phal/) | How `ovos-PHAL` loads and configures plugins |
 
-## Custom Configuration
+## Credits
 
-Colors and animations can be configured in `~/.config/mycroft/mycroft.conf`
+builderjer wrote the plugin.
 
-```json
-{
-    "PHAL": {
-        "ovos-PHAL-plugin-dotstar": {
-            "main_color": "Mycroft blue",
-            "background_color": "OVOS red",
-            "listen_animation": "breath",
-            "talking_animation": "blink"
-        }
-    }
-}
-```
+## License
 
-`main_color` -> str:
-```
-    rgb value -> "32, 195, 63"
-    name -> "blue"
-    hex value -> "#22A7F0"
-```
-
-`background_color` -> str
-```
-    rgb value -> "32, 195, 63"
-    name -> "red"
-    hex value -> "#FF1A1A"
-```
-
-`listen_animation` -> str:
-```
-    one of:
-        'breathe'
-        'chase'
-        'fill'
-        'refill'
-        'bounce'
-        'blink'
-        'alternating'
-```
-
-`talking_animation` -> str:
-```
-    one of:
-        'breathe'
-        'chase'
-        'fill'
-        'refill'
-        'bounce'
-        'blink'
-        'alternating'
-```
-## Conflicts With
-
-There are two pre-existing plugins that either need uninstalled with pip, or blacklisted in your `mycroft.conf` file.
-
-[ovos-PHAL-plugin-respeaker2mic](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-respeaker-2mic)
-[ovos-PHAL-plugin-respeaker4mic](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-respeaker-4mic)
-
-### TODO
-
-- [x] Add more animations
-- [x] User configurable colors
-- [ ] Theme support
-- [x] User configurable animations
-- [ ] Add github tests and automation
-
-Please enjoy this plugin and don't be afraid to create an [issue](#) if you run into any problems.
+The license is [MIT](LICENSE).
